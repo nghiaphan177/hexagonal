@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.acme.bank</groupId>
+        <artifactId>hexagonal-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>architecture-tests</artifactId>
+    <name>architecture-tests :: ArchUnit (fitness functions)</name>
+    <description>
+        "Fitness functions": biến quy tắc kiến trúc thành TEST. Nếu ai đó phá quy tắc
+        phụ thuộc (vd domain import adapter), build sẽ ĐỎ. Đây là cách doanh nghiệp giữ
+        kiến trúc không bị xói mòn theo thời gian (architecture erosion).
+        Phụ thuộc mọi module để ArchUnit nạp được .class của chúng mà phân tích.
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.acme.bank</groupId>
+            <artifactId>domain</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.acme.bank</groupId>
+            <artifactId>application</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.acme.bank</groupId>
+            <artifactId>adapter-in-rest</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.acme.bank</groupId>
+            <artifactId>adapter-in-cli</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.acme.bank</groupId>
+            <artifactId>adapter-out-persistence-inmemory</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.acme.bank</groupId>
+            <artifactId>adapter-out-persistence-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.acme.bank</groupId>
+            <artifactId>bootstrap</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

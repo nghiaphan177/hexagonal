@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.acme.bank</groupId>
+        <artifactId>hexagonal-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>domain</artifactId>
+    <name>domain :: lõi nghiệp vụ thuần</name>
+    <description>
+        Trung tâm lục giác. CHỦ Ý không có dependency nào (ngoài test).
+        Nếu một ngày bạn lỡ thêm Spring/JPA vào đây — build vẫn chạy, nhưng ArchUnit sẽ ĐỎ.
+        Đây là bất biến quan trọng nhất của kiến trúc: lõi không biết gì về thế giới bên ngoài.
+    </description>
+
+    <!-- KHÔNG có <dependencies> nghiệp vụ. Chỉ kế thừa JUnit + AssertJ (test) từ parent. -->
+</project>

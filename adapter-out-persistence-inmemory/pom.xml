@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.acme.bank</groupId>
+        <artifactId>hexagonal-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>adapter-out-persistence-inmemory</artifactId>
+    <name>adapter-out :: persistence (in-memory)</name>
+    <description>
+        DRIVEN adapter (secondary): cài đặt output port lưu trữ bằng Map trong RAM.
+        Nhẹ, không cần DB, hoàn hảo cho demo/test. Cùng port với bản JDBC => có thể TRÁO.
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.acme.bank</groupId>
+            <artifactId>application</artifactId>
+        </dependency>
+    </dependencies>
+</project>

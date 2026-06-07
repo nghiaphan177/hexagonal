@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.acme.bank</groupId>
+    <artifactId>hexagonal-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Hexagonal Architecture :: Learning Project (parent)</name>
+    <description>
+        Dự án học Hexagonal (Ports &amp; Adapters) Architecture bằng Java thuần + multi-module Maven.
+        Mỗi module là một "vòng" của lục giác. Quy tắc phụ thuộc (Dependency Rule) được ÉP
+        bằng chính cấu trúc module: domain/application KHÔNG có framework trên classpath.
+    </description>
+
+    <!--
+      ====================================================================================
+      TRẬT TỰ MODULE = TRẬT TỰ PHỤ THUỘC (đọc từ trong ra ngoài lục giác)
+      ====================================================================================
+        domain                              <- lõi nghiệp vụ, KHÔNG phụ thuộc gì
+        application                         <- use case + port, chỉ phụ thuộc domain
+        adapter-in-rest / adapter-in-cli    <- driving adapters (gọi vào input port)
+        adapter-out-*                       <- driven adapters (cài đặt output port)
+        bootstrap                           <- ráp mọi thứ lại + main()
+        architecture-tests                  <- ArchUnit ép quy tắc kiến trúc
+      Maven reactor tự sắp xếp thứ tự build theo quan hệ phụ thuộc bên dưới.
+    -->
+    <modules>
+        <module>domain</module>
+        <module>application</module>
+        <module>adapter-in-rest</module>
+        <module>adapter-in-cli</module>
+        <module>adapter-out-persistence-inmemory</module>
+        <module>adapter-out-persistence-jdbc</module>
+        <module>bootstrap</module>
+        <module>architecture-tests</module>
+    </modules>
+
+    <properties>
+        <!-- Quyết định: target LTS 21 dù JDK cài đặt có thể mới hơn (vd 23). -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- versions: thư viện -->
+        <junit.version>5.11.4</junit.version>
+        <assertj.version>3.26.3</assertj.version>
+        <mockito.version>5.14.2</mockito.version>
+        <archunit.version>1.3.0</archunit.version>
+        <h2.version>2.3.232</h2.version>
+
+        <!-- versions: plugin -->
+        <compiler-plugin.version>3.13.0</compiler-plugin.version>
+        <surefire-plugin.version>3.5.2</surefire-plugin.version>
+        <exec-plugin.version>3.5.0</exec-plugin.version>
+        <shade-plugin.version>3.6.0</shade-plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- ===== các module nội bộ (quản lý version tập trung) ===== -->
+            <dependency>
+                <groupId>com.acme.bank</groupId>
+                <artifactId>domain</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.acme.bank</groupId>
+                <artifactId>application</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.acme.bank</groupId>
+                <artifactId>adapter-in-rest</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.acme.bank</groupId>
+                <artifactId>adapter-in-cli</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.acme.bank</groupId>
+                <artifactId>adapter-out-persistence-inmemory</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.acme.bank</groupId>
+                <artifactId>adapter-out-persistence-jdbc</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.acme.bank</groupId>
+                <artifactId>bootstrap</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- ===== thư viện bên thứ ba ===== -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>${assertj.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>${mockito.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-junit-jupiter</artifactId>
+                <version>${mockito.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.tngtech.archunit</groupId>
+                <artifactId>archunit-junit5</artifactId>
+                <version>${archunit.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.h2database</groupId>
+                <artifactId>h2</artifactId>
+                <version>${h2.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- Test stack dùng chung cho MỌI module (JUnit 5 + AssertJ). -->
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${compiler-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${surefire-plugin.version}</version>
+                    <configuration>
+                        <!-- ByteBuddy (Mockito) chạy thử nghiệm trên JDK mới (>=22). -->
+                        <argLine>-Dnet.bytebuddy.experimental=true -XX:+EnableDynamicAgentLoading</argLine>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>exec-maven-plugin</artifactId>
+                    <version>${exec-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <version>${shade-plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
